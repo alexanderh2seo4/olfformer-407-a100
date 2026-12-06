@@ -25,6 +25,8 @@ jobs:
           test -f data_bundle/atlas_262k_physics_priors.parquet
           test -f data_bundle/thresholds_master_1861.parquet
           test -f data_bundle/atlas_645_odorants_v3.parquet
+          test -f data_bundle/mainland_2015_dr_extra.parquet
+          test -f data_bundle/keller_2016_intensity_480.parquet
 
   build-and-push-docker:
     needs: verify-data-and-code

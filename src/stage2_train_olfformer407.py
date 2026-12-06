@@ -247,6 +247,15 @@ def run_stage2(cfg: TrainConfig, cache: Mol3DGraphCache, s1_ckpt: Path) -> List[
     print("=" * 80, flush=True)
 
     m2 = pd.read_parquet(cfg.data_dir / "m2or_clean_46k.parquet").reset_index(drop=True)
+    # Merge non-overlapping Mainland 2015 Human OR Dose-Response curves (extra pEC50 + activation signal!)
+    ml_p = cfg.data_dir / "mainland_2015_dr_extra.parquet"
+    if ml_p.exists():
+        ml_df = pd.read_parquet(ml_p)
+        if len(ml_df):
+            ml_df["species"] = "homo sapiens"
+            ml_df["is_human"] = 1
+            ml_df["sample_weight"] = 4.0  # High-quality full concentration-response curve!
+            m2 = pd.concat([m2, ml_df[[c for c in ml_df.columns if c in m2.columns]]], ignore_index=True)
     m2["orig_idx"] = np.arange(len(m2))
     if cfg.mode == "smoke_test":
         # Balanced subsample of 800 M2OR human+mouse pairs for 1-minute smoke test

@@ -45,6 +45,8 @@ class MultiTaskMolDataset(Dataset):
             "has_percept": r["has_percept"],
             "kaw_y": r["kaw_y"],
             "has_kaw": r["has_kaw"],
+            "keller_y": r["keller_y"],
+            "has_keller": r["has_keller"],
         }
 
 
@@ -56,6 +58,8 @@ def collate_pretrain(batch: List[Dict]) -> Dict[str, torch.Tensor]:
     mol_b["has_percept"] = torch.tensor([b["has_percept"] for b in batch], dtype=torch.float32)
     mol_b["kaw_y"] = torch.tensor([b["kaw_y"] for b in batch], dtype=torch.float32)
     mol_b["has_kaw"] = torch.tensor([b["has_kaw"] for b in batch], dtype=torch.float32)
+    mol_b["keller_y"] = torch.tensor(np.stack([b["keller_y"] for b in batch]), dtype=torch.float32)
+    mol_b["has_keller"] = torch.tensor([b["has_keller"] for b in batch], dtype=torch.float32)
     return mol_b
 
 
@@ -97,6 +101,7 @@ def build_stage1_records(cfg: TrainConfig) -> Tuple[List[Dict], List[str]]:
                 "odor_y": 0.0, "has_odor": 0.0,
                 "percept_y": zero_p.copy(), "has_percept": 0.0,
                 "kaw_y": 0.0, "has_kaw": 0.0,
+                "keller_y": np.zeros(2, dtype=np.float32), "has_keller": 0.0,
             }
             rec_map[smi] = r
         return r
@@ -125,6 +130,16 @@ def build_stage1_records(cfg: TrainConfig) -> Tuple[List[Dict], List[str]]:
             if pd.notna(row.get("Exp_Log10_Kaw")):
                 r["kaw_y"] = float(row["Exp_Log10_Kaw"])
                 r["has_kaw"] = 1.0
+
+    kel_p = cfg.data_dir / "keller_2016_intensity_480.parquet"
+    if kel_p.exists():
+        kel_df = pd.read_parquet(kel_p)
+        for _, row in kel_df.iterrows():
+            s = str(row["smiles"])
+            if s:
+                r = ensure_rec(s)
+                r["keller_y"] = np.array([float(row["intensity_norm"]), float(row["pleasantness_norm"])], dtype=np.float32)
+                r["has_keller"] = 1.0
 
     # Also ensure ALL 645 Atlas + 596 M2OR odorants are included in 3D denoising & cache!
     for s in list(at["smiles"].dropna().unique()) + list(m2["smiles"].dropna().unique()):
@@ -218,11 +233,14 @@ def run_stage1(cfg: TrainConfig, cache: Mol3DGraphCache) -> Path:
                 # 3. Henry's Law log10(Kaw) Huber loss
                 m_kw = batch["has_kaw"]
                 loss_kw = (F.smooth_l1_loss(out["kaw_pred"], batch["kaw_y"], reduction="none") * m_kw).sum() / m_kw.sum().clamp(min=1.0)
-                # 4. 3D Distance Denoising loss over valid atom pairs
+                # 4. Keller 2016 human perceived intensity & pleasantness loss
+                m_kl = batch["has_keller"]
+                loss_kl = (F.smooth_l1_loss(out["keller_pred"], batch["keller_y"], reduction="none").mean(dim=-1) * m_kl).sum() / m_kl.sum().clamp(min=1.0)
+                # 5. 3D Distance Denoising loss over valid atom pairs
                 pmask = (batch["mask"].unsqueeze(2) & batch["mask"].unsqueeze(1)).float()
                 loss_dn = (F.smooth_l1_loss(out["dist_pred"], batch["dist"], reduction="none") * pmask).sum() / pmask.sum().clamp(min=1.0)
 
-                loss = 1.0 * loss_od + 2.5 * loss_pr + 1.2 * loss_kw + 0.5 * loss_dn
+                loss = 1.0 * loss_od + 2.5 * loss_pr + 1.2 * loss_kw + 1.0 * loss_kl + 0.5 * loss_dn
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)

@@ -128,6 +128,7 @@ class Mol3DOdorEncoder(nn.Module):
         self.head_odor_prob = nn.Linear(d_model, 1)
         self.head_gs_lf_138 = nn.Linear(d_model, 138)
         self.head_kaw = nn.Linear(d_model, 1)
+        self.head_keller = nn.Linear(d_model, 2)  # [intensity_norm, pleasantness_norm]
         self.head_dist_denoise = nn.Sequential(
             nn.Linear(d_model * 2, d_model // 2),
             nn.GELU(),
@@ -189,6 +190,7 @@ class Mol3DOdorEncoder(nn.Module):
             "odor_logit": self.head_odor_prob(z_mol).squeeze(-1),
             "percept_logits": self.head_gs_lf_138(z_mol),
             "kaw_pred": self.head_kaw(z_mol).squeeze(-1),
+            "keller_pred": torch.sigmoid(self.head_keller(z_mol)),
             "dist_pred": dist_pred,
         }
 

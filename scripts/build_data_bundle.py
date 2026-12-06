@@ -354,12 +354,109 @@ def main():
     mh[["smiles", "hac", "odor_prob"]].to_parquet(OUT_DIR / "mayhew_107k_odorability.parquet", index=False, compression="zstd")
     print(f"  [8/9] mayhew_107k_odorability.parquet: {len(mh):,} molecules", flush=True)
 
-    # 9. 24 Landmark Literature Benchmarks + V3 Baseline Reference Metrics
+    # 9. Mainland et al. 2015 Human OR Dose-Response Curves (623 DR curves -> fitted pEC50 + Emax across 378/407 human ORs!)
+    ml_dir = DATA_SRC / "receptors/mainland_2015_human_OR_screen"
+    md = pd.read_csv(ml_dir / "DR.tsv", sep="\t")
+    mr = pd.read_csv(ml_dir / "Receptors.tsv", sep="\t")
+    mo = pd.read_csv(ml_dir / "Odors.tsv", sep="\t")
+    gene_to_seq = dict(zip(rec_out["gene"].astype(str), rec_out["sequence"].astype(str)))
+
+    mr["base_gene"] = mr["Gene"].astype(str).str.split().str[0]
+    mr["mut_tok"] = mr["Gene"].astype(str).apply(lambda s: "_".join(s.split()[1:]) if len(s.split()) > 1 else "")
+    or_to_info = {}
+    for _, r in mr.iterrows():
+        bg = str(r["base_gene"])
+        if bg in gene_to_seq:
+            seq = list(gene_to_seq[bg])
+            mut = str(r["mut_tok"])
+            if mut:
+                for tok in mut.split("_"):
+                    m_rx = re.match(r"^([A-Za-z])(\d+)([A-Za-z])$", tok)
+                    if m_rx:
+                        pos, new_aa = int(m_rx.group(2)) - 1, m_rx.group(3).upper()
+                        if 0 <= pos < len(seq):
+                            seq[pos] = new_aa
+            or_to_info[int(r["OR"])] = (bg, mut, "".join(seq))
+
+    odor_to_smi = {}
+    odor_to_ik = {}
+    for _, r in mo.dropna(subset=["SMILES"]).iterrows():
+        m = Chem.MolFromSmiles(str(r["SMILES"]))
+        if m is not None:
+            csmi = Chem.MolToSmiles(m, canonical=True)
+            odor_to_smi[int(r["Odor"])] = csmi
+            try:
+                odor_to_ik[int(r["Odor"])] = inchi.MolToInchiKey(m)[:14]
+            except Exception:
+                odor_to_ik[int(r["Odor"])] = ""
+
+    # Deduplicate against existing M2OR (atlas_gene, ik14, mutation) so zero leak/duplication!
+    m2_keys = set(zip(m2_out["atlas_gene"].fillna(""), m2_out["ik14"].fillna(""), m2_out["mutation"].fillna("")))
+    ml_rows = []
+    for (or_id, od_id), grp in md.groupby(["OR", "Odor"]):
+        if int(or_id) not in or_to_info or int(od_id) not in odor_to_smi:
+            continue
+        bg, mut, seq = or_to_info[int(or_id)]
+        smi = odor_to_smi[int(od_id)]
+        ik14 = odor_to_ik[int(od_id)]
+        if (bg, ik14, mut) in m2_keys:
+            continue
+        g_s = grp.dropna(subset=["concentration", "NormalizedLuc"]).sort_values("concentration")
+        if len(g_s) < 3:
+            continue
+        concs = g_s["concentration"].values.astype(float)
+        lucs = g_s["NormalizedLuc"].values.astype(float)
+        base_v = float(np.median(lucs[:2]))
+        max_v = float(np.max(lucs))
+        span = max_v - base_v
+        resp = 1 if (span >= 0.25 and max_v >= 0.35) else 0
+        pec50 = float("nan")
+        if resp == 1:
+            half_v = base_v + 0.5 * span
+            above = concs[lucs >= half_v]
+            if len(above) and above[0] > 0:
+                pec50 = float(np.clip(-math.log10(above[0]), 2.0, 12.0))
+        ml_rows.append({
+            "atlas_gene": bg, "mutation": mut if mut else None, "is_mutant": int(bool(mut)),
+            "sequence": seq, "smiles": smi, "ik14": ik14,
+            "emax": round(max_v, 3), "pec50": pec50, "responsive": resp,
+        })
+    ml_df = pd.DataFrame(ml_rows)
+    ml_df.to_parquet(OUT_DIR / "mainland_2015_dr_extra.parquet", index=False, compression="zstd")
+    print(f"  [9/11] mainland_2015_dr_extra.parquet: {len(ml_df)} non-overlapping human DR curves (pos={int(ml_df['responsive'].sum()) if len(ml_df) else 0})", flush=True)
+
+    # 10. Keller 2016 Human Perceptual Intensity & Pleasantness (478/478 odorants!)
+    kel = pd.read_csv(DATA_SRC / "thresholds_physchem/fichtelmann_2026_odor_strength/data/keller_2016/cleaned_keller_2016.csv", low_memory=False)
+    pmol = pd.read_csv(DATA_SRC / "molecules_perception/pyrfume-data/keller_2016/molecules.csv")
+    pmol["CID"] = pd.to_numeric(pmol["CID"], errors="coerce")
+    pmol = pmol.dropna(subset=["CID"])
+    smi_pref = pmol["IsomericSMILES"].fillna(pmol["CanonicalSMILES"]) if "IsomericSMILES" in pmol.columns else pmol["CanonicalSMILES"]
+    cid_to_smi = dict(zip(pmol["CID"].astype(int), smi_pref.astype(str)))
+    kel["CID_num"] = pd.to_numeric(kel["CID"], errors="coerce")
+    kel = kel.dropna(subset=["CID_num"]).copy()
+    kel["CID"] = kel["CID_num"].astype(int)
+    kel_agg = kel.groupby("CID", as_index=False).agg(
+        intensity_mean=("HOW STRONG IS THE SMELL?", "mean"),
+        pleasantness_mean=("HOW PLEASANT IS THE SMELL?", "mean"),
+        n_ratings=("HOW STRONG IS THE SMELL?", "count"),
+        fallback_smi=("raw_pubchem_smiles", "first"),
+    )
+    kel_agg["smiles"] = kel_agg["CID"].map(cid_to_smi).fillna(kel_agg["fallback_smi"])
+    kel_agg = kel_agg.dropna(subset=["smiles", "intensity_mean"]).copy()
+    kel_agg = kel_agg[kel_agg["smiles"].astype(str).str.len() > 0].copy()
+    kel_agg["intensity_norm"] = (kel_agg["intensity_mean"] / 100.0).clip(0.0, 1.0).astype(np.float32)
+    kel_agg["pleasantness_norm"] = (kel_agg["pleasantness_mean"] / 100.0).clip(0.0, 1.0).astype(np.float32)
+    kel_agg[["CID", "smiles", "intensity_norm", "pleasantness_norm", "n_ratings"]].to_parquet(
+        OUT_DIR / "keller_2016_intensity_480.parquet", index=False, compression="zstd"
+    )
+    print(f"  [10/11] keller_2016_intensity_480.parquet: {len(kel_agg)} odorants with human perceived intensity & pleasantness", flush=True)
+
+    # 11. 24 Landmark Literature Benchmarks + V3 Baseline Reference Metrics
     lit = pd.read_csv(V3_DIR / "literature_24_benchmarks_audit.csv")
     lit.to_csv(OUT_DIR / "lit_24_benchmarks.csv", index=False)
     v3_aud = json.loads((V3_DIR / "v3_verification_and_odt_audit.json").read_text(encoding="utf-8"))
     (OUT_DIR / "v3_baseline_metrics.json").write_text(json.dumps(v3_aud, indent=2), encoding="utf-8")
-    print(f"  [9/9] lit_24_benchmarks.csv ({len(lit)} benchmarks) + v3_baseline_metrics.json", flush=True)
+    print(f"  [11/11] lit_24_benchmarks.csv ({len(lit)} benchmarks) + v3_baseline_metrics.json", flush=True)
 
     # Print total compact bundle size
     tot_mb = sum(p.stat().st_size for p in OUT_DIR.glob("*")) / 1e6

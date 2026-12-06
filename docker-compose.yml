@@ -12,7 +12,7 @@ services:
     volumes:
       - ./outputs:/workspace/outputs
       - ./cache:/workspace/cache
-    command: ["--mode", "a100_60h", "--hours", "60"]
+    command: ["--mode", "a100_66h", "--hours", "66"]
     deploy:
       resources:
         reservations:

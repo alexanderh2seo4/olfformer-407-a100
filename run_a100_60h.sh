@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "========================================================================"
-echo "  OlfFormer-407 · NVIDIA A100 60-Hour Foundation Training Container"
+echo "  OlfFormer-407 · NVIDIA A100 66-Hour Foundation Training Container"
 echo "========================================================================"
 if command -v nvidia-smi >/dev/null 2>&1; then
     nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv

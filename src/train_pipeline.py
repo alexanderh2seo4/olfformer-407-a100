@@ -26,9 +26,10 @@ from stage4_export_v4_atlas import run_stage4_export
 
 
 def main():
-    ap = argparse.ArgumentParser(description="OlfFormer-407 60-Hour A100 Training Pipeline")
-    ap.add_argument("--mode", choices=["a100_60h", "smoke_test"], default="a100_60h")
-    ap.add_argument("--hours", type=float, default=60.0, help="Total wall-clock budget in hours (scales stage budgets cleanly)")
+    ap = argparse.ArgumentParser(description="OlfFormer-407 66-Hour A100 Training Pipeline")
+    ap.add_argument("--mode", choices=["a100_66h", "a100_60h", "smoke_test"], default="a100_66h")
+    ap.add_argument("--hours", type=float, default=66.0, help="Total wall-clock budget in hours (default 66.0h)")
+    ap.add_argument("--esm-3b", action="store_true", help="Use ESM-2 3B backbone (recommended on A100 80GB)")
     ap.add_argument("--data-dir", type=str, default=None)
     ap.add_argument("--out-dir", type=str, default=None)
     ap.add_argument("--cache-dir", type=str, default=None)
@@ -41,6 +42,7 @@ def main():
         data_dir=args.data_dir,
         out_dir=args.out_dir,
         cache_dir=args.cache_dir,
+        esm_3b=args.esm_3b,
     )
     if torch.cuda.is_available():
         torch.backends.cuda.matmul.allow_tf32 = True

@@ -227,15 +227,16 @@ def run_stage4_export(cfg: TrainConfig, rep_npz: Path, s3_ckpts: List[Path], odt
     mat["v4_act_prob"] = (1.0 / (1.0 + np.exp(-logit_cal))).round(4)
 
     # Calibrated V4 Hybrid Agonist & Antagonist Selectivity Z-Scores (combines neural logit + two-state physics!)
+    ddg_blend = 0.65 * mat["v4_ddg_pol"].fillna(mat["ddg_act_rel"]).fillna(0.0) + 0.35 * mat["ddg_act_rel"].fillna(0.0)
     z_neural = (logit_cal - logit_cal.groupby(mat["gene"]).transform("median")) / logit_cal.groupby(mat["gene"]).transform(lambda x: max(float(np.std(x)), 0.35))
-    mat["v4_ago_score"] = 0.72 * z_neural + 0.28 * mat["ago_selectivity_score"].fillna(0.0) - 0.35 * np.maximum(0.0, mat["v4_ddg_pol"].fillna(0.0) - 0.25)
-    mat["v4_ant_score"] = 0.55 * mat["ant_selectivity_score"].fillna(0.0) + 0.45 * np.clip(mat["v4_ddg_pol"].fillna(0.0) * 2.0, -4.0, 5.0) - 1.5 * mat["v4_act_prob"].fillna(0.0)
+    mat["v4_ago_score"] = 0.72 * z_neural + 0.28 * mat["ago_selectivity_score"].fillna(0.0) - 0.35 * np.maximum(0.0, ddg_blend - 0.25)
+    mat["v4_ant_score"] = 0.55 * mat["ant_selectivity_score"].fillna(0.0) + 0.45 * np.clip(ddg_blend * 2.0, -4.0, 5.0) - 1.5 * mat["v4_act_prob"].fillna(0.0)
     mat["ago_selectivity_score"] = mat["v4_ago_score"].round(3)
     mat["ant_selectivity_score"] = mat["v4_ant_score"].round(3)
     mat["predicted_mode"] = np.where(
-        (mat["v4_act_prob"] >= 0.40) | ((mat["v4_ago_score"] >= 1.45) & (mat["v4_ddg_pol"].fillna(0.0) <= 0.30)),
+        (mat["v4_act_prob"] >= 0.40) | ((mat["v4_ago_score"] >= 1.45) & (ddg_blend <= 0.30)),
         "AGONIST",
-        np.where((mat["v4_ddg_pol"].fillna(0.0) >= 0.35) & (mat["v4_ant_score"] >= 1.25), "ANTAGONIST", "NEUTRAL"),
+        np.where((ddg_blend >= 0.35) & (mat["v4_ant_score"] >= 1.25), "ANTAGONIST", "NEUTRAL"),
     )
 
     # Audit the 24 Landmark Published Human OR Benchmarks under V4!
@@ -396,8 +397,44 @@ def run_stage4_export(cfg: TrainConfig, rep_npz: Path, s3_ckpts: List[Path], odt
     (drop / "v4_verification_and_odt_audit.json").write_text(json.dumps(v4_audit, indent=2), encoding="utf-8")
     v4_lit_df.to_csv(drop / "v4_literature_24_benchmarks.csv", index=False)
 
+    # 138 x 138 Formulair Receptor-Overlap & Cross-Antagonism Matrix (perfumery accord & masking analysis!)
+    form_lids = [r["ligand_id"] for _, r in lig_df[lig_df["in_formulair"].astype(bool)].iterrows()]
+    if len(form_lids) >= 2:
+        f_names = [lig_to_meta[l]["name"] for l in form_lids]
+        f_sub = mat[mat["ligand_id"].isin(form_lids)]
+        z_piv = f_sub.pivot_table(index="ligand_id", columns="gene", values="ago_selectivity_score", fill_value=0.0).reindex(form_lids)
+        mode_piv = f_sub.pivot_table(index="ligand_id", columns="gene", values="predicted_mode", aggfunc="first", fill_value="NEUTRAL").reindex(form_lids)
+        # Positive selectivity profile cosine similarity (0..1 -> true receptor-overlap substitution score!)
+        A = np.maximum(np.nan_to_num(z_piv.values.astype(np.float64), nan=0.0), 0.0)
+        norms = np.linalg.norm(A, axis=1, keepdims=True)
+        A_norm = np.divide(A, np.maximum(norms, 1e-8))
+        cos_sim = np.einsum("ij,kj->ik", A_norm, A_norm)
+        ant_mask = (mode_piv.values == "ANTAGONIST").astype(np.float64)
+        ago_mask = (mode_piv.values == "AGONIST").astype(np.float64)
+        # cross_ant[i, j] = number of ORs antagonized by ingredient i that are activated by ingredient j
+        cross_ant = np.einsum("ij,kj->ik", ant_mask, ago_mask)
+        pair_rows = []
+        for i in range(len(form_lids)):
+            sims = cos_sim[i].copy(); sims[i] = -1.0
+            top_sub = np.argsort(-sims)[:5]
+            mutes_j = cross_ant[i].copy(); mutes_j[i] = -1.0
+            top_mutes = np.argsort(-mutes_j)[:3]
+            muted_by_j = cross_ant[:, i].copy(); muted_by_j[i] = -1.0
+            top_muted_by = np.argsort(-muted_by_j)[:3]
+            pair_rows.append({
+                "ligand_id": form_lids[i],
+                "name": f_names[i],
+                "chemical_group": lig_to_meta[form_lids[i]]["chemical_group"],
+                "n_ago_ors": int(ago_mask[i].sum()),
+                "n_ant_ors": int(ant_mask[i].sum()),
+                "top5_receptor_substitutes": "; ".join(f"{f_names[j]} ({sims[j]:.2f})" for j in top_sub if sims[j] > 0),
+                "top3_mutes_these_ingredients": "; ".join(f"{f_names[j]} ({int(mutes_j[j])} ORs)" for j in top_mutes if mutes_j[j] > 0),
+                "top3_muted_by_these_antagonists": "; ".join(f"{f_names[j]} ({int(muted_by_j[j])} ORs)" for j in top_muted_by if muted_by_j[j] > 0),
+            })
+        pd.DataFrame(pair_rows).to_csv(drop / "formulair_138_receptor_substitutes_and_antagonism.csv", index=False)
+
     # Package clean drop-in tarball for instant transfer back to local CalNew!
-    tar_path = cfg.out_dir / "calnew_v4_a100_atlas_dropin.tar.gz"
+    tar_path = cfg.out_dir / "calnew_v4_66h_a100_atlas_dropin.tar.gz"
     with tarfile.open(tar_path, "w:gz") as tar:
         tar.add(drop, arcname="v4_dropin")
         tar.add(cfg.out_dir / "figures", arcname="figures")

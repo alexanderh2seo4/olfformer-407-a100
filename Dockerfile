@@ -3,7 +3,7 @@
 FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
 
 LABEL org.opencontainers.image.title="OlfFormer-407 A100 Foundation Trainer"
-LABEL org.opencontainers.image.description="60-hour A100 training pipeline: Mol3D-OdorEncoder + ESM-2 650M LoRA + Two-State 3D Pocket Cross-Attention + Differentiable 407-OR Boltzmann ODT Thermostat"
+LABEL org.opencontainers.image.description="66-hour A100 training pipeline: Mol3D-OdorEncoder + ESM-2 650M/3B LoRA + Two-State 3D Pocket Cross-Attention + Differentiable 407-OR Boltzmann ODT Thermostat"
 LABEL org.opencontainers.image.source="https://github.com/alexanderh2seo4/olfformer-407-a100"
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -35,4 +35,4 @@ RUN chmod +x /workspace/run_a100_60h.sh && mkdir -p /workspace/outputs /workspac
 VOLUME ["/workspace/outputs", "/workspace/cache"]
 
 ENTRYPOINT ["/workspace/run_a100_60h.sh"]
-CMD ["--mode", "a100_60h", "--hours", "60"]
+CMD ["--mode", "a100_66h", "--hours", "66"]
