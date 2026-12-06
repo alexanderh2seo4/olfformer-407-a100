@@ -1,0 +1,8 @@
+outputs/
+cache/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.tmp.pt
+*.tmp.npz

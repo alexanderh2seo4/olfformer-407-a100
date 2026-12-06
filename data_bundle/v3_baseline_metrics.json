@@ -1,0 +1,710 @@
+{
+  "m2or_and_literature": {
+    "m2or_n_assays": 3728,
+    "m2or_n_pos": 290,
+    "m2or_metrics": {
+      "dg_act": {
+        "global_auroc": 0.6576,
+        "per_or_auroc": 0.6067,
+        "n_or": 46,
+        "ef10": 1.9
+      },
+      "dg_act_phys": {
+        "global_auroc": 0.7045,
+        "per_or_auroc": 0.6428,
+        "n_or": 46,
+        "ef10": 1.9
+      },
+      "G_ago_core": {
+        "global_auroc": 0.6962,
+        "per_or_auroc": 0.6311,
+        "n_or": 46,
+        "ef10": 1.59
+      },
+      "ddg_spec_ago": {
+        "global_auroc": 0.6917,
+        "per_or_auroc": 0.5844,
+        "n_or": 46,
+        "ef10": 1.07
+      },
+      "ago_selectivity_score": {
+        "global_auroc": 0.6629,
+        "per_or_auroc": 0.6298,
+        "n_or": 46,
+        "ef10": 1.52
+      }
+    },
+    "class1_auroc": 0.7788,
+    "class2_auroc": 0.6444,
+    "lit_summary": {
+      "PASS": 16,
+      "MISS": 5,
+      "PARTIAL": 3
+    },
+    "lit_rows": [
+      {
+        "gene": "OR51E2",
+        "ligand": "Propionic acid",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -3.52,
+        "dg_inact": -3.36,
+        "ddg_act_rel": -0.03,
+        "ago_score": 4.16,
+        "ant_score": -8.59,
+        "rank_of_678": 1,
+        "percentile": 100.0,
+        "status": "PASS",
+        "ref": "Billesbolle et al., Nature 2023 (Cryo-EM 8F76)"
+      },
+      {
+        "gene": "OR51E1",
+        "ligand": "Isovaleric acid",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -4.23,
+        "dg_inact": -3.74,
+        "ddg_act_rel": -0.35,
+        "ago_score": 4.26,
+        "ant_score": -9.14,
+        "rank_of_678": 9,
+        "percentile": 98.8,
+        "status": "PASS",
+        "ref": "Saito et al., Sci Signal 2009 / Mainland 2014"
+      },
+      {
+        "gene": "OR5AN1",
+        "ligand": "(R)-Muscone",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -8.52,
+        "dg_inact": -6.94,
+        "ddg_act_rel": -0.6,
+        "ago_score": 2.21,
+        "ant_score": -5.88,
+        "rank_of_678": 5,
+        "percentile": 99.4,
+        "status": "PASS",
+        "ref": "Shirasu et al., Neuron 2014 / Sato-Akuhara 2016"
+      },
+      {
+        "gene": "OR5AN1",
+        "ligand": "Exaltolide (Cyclopentadecanolide)",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -7.63,
+        "dg_inact": -6.74,
+        "ddg_act_rel": 0.08,
+        "ago_score": 1.53,
+        "ant_score": -5.53,
+        "rank_of_678": 42,
+        "percentile": 93.6,
+        "status": "PASS",
+        "ref": "Shirasu et al., Neuron 2014 (macrocyclic musk)"
+      },
+      {
+        "gene": "OR5A1",
+        "ligand": "beta-Ionone",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -6.9,
+        "dg_inact": -6.01,
+        "ddg_act_rel": -0.76,
+        "ago_score": 1.65,
+        "ant_score": -6.51,
+        "rank_of_678": 25,
+        "percentile": 96.3,
+        "status": "PASS",
+        "ref": "Jaeger et al., Curr Biol 2013"
+      },
+      {
+        "gene": "OR1D2",
+        "ligand": "Bourgeonal",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -7.63,
+        "dg_inact": -6.31,
+        "ddg_act_rel": -0.89,
+        "ago_score": 1.66,
+        "ant_score": -6.18,
+        "rank_of_678": 20,
+        "percentile": 97.1,
+        "status": "PASS",
+        "ref": "Spehr et al., Science 2003"
+      },
+      {
+        "gene": "OR1D2",
+        "ligand": "Lilial (BMHCA)",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -8.0,
+        "dg_inact": -6.65,
+        "ddg_act_rel": -0.92,
+        "ago_score": 1.73,
+        "ant_score": -6.07,
+        "rank_of_678": 17,
+        "percentile": 97.5,
+        "status": "PASS",
+        "ref": "Spehr et al., Science 2003"
+      },
+      {
+        "gene": "OR2AT4",
+        "ligand": "Brahmanol",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -6.08,
+        "dg_inact": -5.74,
+        "ddg_act_rel": -0.3,
+        "ago_score": 1.06,
+        "ant_score": -6.14,
+        "rank_of_678": 75,
+        "percentile": 88.5,
+        "status": "PASS",
+        "ref": "Busse et al., JID 2014"
+      },
+      {
+        "gene": "OR2AT4",
+        "ligand": "Oxyphenylon (Raspberry ketone)",
+        "expected": "Antagonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -5.39,
+        "dg_inact": -5.86,
+        "ddg_act_rel": 0.5,
+        "ago_score": -0.24,
+        "ant_score": 1.14,
+        "rank_of_678": 37,
+        "percentile": 94.4,
+        "status": "PASS",
+        "ref": "Busse et al., JID 2014 (Sandalwood antagonist)"
+      },
+      {
+        "gene": "OR7D4",
+        "ligand": "Androstenone",
+        "expected": "Agonist",
+        "predicted_mode": "ANTAGONIST",
+        "dg_act": -7.43,
+        "dg_inact": -7.97,
+        "ddg_act_rel": 1.2,
+        "ago_score": 0.27,
+        "ant_score": 1.76,
+        "rank_of_678": 363,
+        "percentile": 43.9,
+        "status": "MISS",
+        "ref": "Keller et al., Nature 2007"
+      },
+      {
+        "gene": "OR2M3",
+        "ligand": "3-Mercapto-2-methylpentan-1-ol",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -2.94,
+        "dg_inact": -3.25,
+        "ddg_act_rel": -0.04,
+        "ago_score": 0.81,
+        "ant_score": -8.91,
+        "rank_of_678": 20,
+        "percentile": 97.1,
+        "status": "PASS",
+        "ref": "Noe et al., Chem Senses 2017 (onion/savory thiol)"
+      },
+      {
+        "gene": "OR2T11",
+        "ligand": "Ethanethiol",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -1.91,
+        "dg_inact": -1.79,
+        "ddg_act_rel": -0.35,
+        "ago_score": 1.0,
+        "ant_score": -10.08,
+        "rank_of_678": 27,
+        "percentile": 96.0,
+        "status": "PASS",
+        "ref": "Li et al., JACS 2016 (Cu2+-dependent thiol OR)"
+      },
+      {
+        "gene": "OR1A1",
+        "ligand": "(R)-(-)-Carvone (Spearmint)",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -6.82,
+        "dg_inact": -6.56,
+        "ddg_act_rel": -0.25,
+        "ago_score": 1.09,
+        "ant_score": -5.25,
+        "rank_of_678": 131,
+        "percentile": 79.8,
+        "status": "PARTIAL",
+        "ref": "Geithe et al., J Agric Food Chem 2017"
+      },
+      {
+        "gene": "OR1A1",
+        "ligand": "Methyl isoeugenol",
+        "expected": "Antagonist",
+        "predicted_mode": "ANTAGONIST",
+        "dg_act": -6.25,
+        "dg_inact": -6.7,
+        "ddg_act_rel": 0.46,
+        "ago_score": 0.39,
+        "ant_score": 1.72,
+        "rank_of_678": 38,
+        "percentile": 94.3,
+        "status": "PASS",
+        "ref": "Oka et al., EMBO J 2004 (classic antagonist)"
+      },
+      {
+        "gene": "OR2W1",
+        "ligand": "Allyl phenylacetate",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -6.47,
+        "dg_inact": -6.3,
+        "ddg_act_rel": -0.3,
+        "ago_score": 1.02,
+        "ant_score": -5.4,
+        "rank_of_678": 27,
+        "percentile": 96.0,
+        "status": "PASS",
+        "ref": "Mainland et al., Nat Neurosci 2014"
+      },
+      {
+        "gene": "OR2W1",
+        "ligand": "Methyl isoeugenol",
+        "expected": "Antagonist",
+        "predicted_mode": "ANTAGONIST",
+        "dg_act": -5.38,
+        "dg_inact": -6.18,
+        "ddg_act_rel": 0.67,
+        "ago_score": -0.3,
+        "ant_score": 1.52,
+        "rank_of_678": 43,
+        "percentile": 93.5,
+        "status": "PASS",
+        "ref": "Oka et al., EMBO J 2004"
+      },
+      {
+        "gene": "OR10G4",
+        "ligand": "Vanillin",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -5.4,
+        "dg_inact": -5.5,
+        "ddg_act_rel": 0.05,
+        "ago_score": 0.66,
+        "ant_score": -5.15,
+        "rank_of_678": 149,
+        "percentile": 77.1,
+        "status": "PARTIAL",
+        "ref": "Mainland et al., Nat Neurosci 2014"
+      },
+      {
+        "gene": "OR10G4",
+        "ligand": "Guaiacol",
+        "expected": "Agonist",
+        "predicted_mode": "AGONIST",
+        "dg_act": -5.37,
+        "dg_inact": -4.98,
+        "ddg_act_rel": -0.44,
+        "ago_score": 1.32,
+        "ant_score": -5.78,
+        "rank_of_678": 36,
+        "percentile": 94.6,
+        "status": "PASS",
+        "ref": "Mainland et al., Nat Neurosci 2014"
+      },
+      {
+        "gene": "OR2J3",
+        "ligand": "(Z)-3-Hexen-1-ol",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -4.49,
+        "dg_inact": -4.45,
+        "ddg_act_rel": -0.15,
+        "ago_score": 0.32,
+        "ant_score": -5.68,
+        "rank_of_678": 288,
+        "percentile": 55.5,
+        "status": "MISS",
+        "ref": "McRae et al., Curr Biol 2012 (green leaf)"
+      },
+      {
+        "gene": "OR8D1",
+        "ligand": "(S)-Sotolon",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -4.57,
+        "dg_inact": -4.47,
+        "ddg_act_rel": -0.31,
+        "ago_score": 0.32,
+        "ant_score": -6.13,
+        "rank_of_678": 216,
+        "percentile": 66.7,
+        "status": "PARTIAL",
+        "ref": "Marcinek et al., J Agric Food Chem 2021 (caramel)"
+      },
+      {
+        "gene": "OR11A1",
+        "ligand": "Geosmin",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -5.27,
+        "dg_inact": -5.46,
+        "ddg_act_rel": 0.23,
+        "ago_score": 0.16,
+        "ant_score": 0.44,
+        "rank_of_678": 256,
+        "percentile": 60.5,
+        "status": "MISS",
+        "ref": "Polster et al., Chem Senses 2022 (earthy)"
+      },
+      {
+        "gene": "OR5K1",
+        "ligand": "2-Ethyl-3,5-dimethylpyrazine",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -5.4,
+        "dg_inact": -5.13,
+        "ddg_act_rel": -0.27,
+        "ago_score": 0.91,
+        "ant_score": -5.39,
+        "rank_of_678": 82,
+        "percentile": 87.4,
+        "status": "PASS",
+        "ref": "Marcinek et al., Chem Senses 2021 (roasted pyrazine)"
+      },
+      {
+        "gene": "OR1G1",
+        "ligand": "Nonanal",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -3.53,
+        "dg_inact": -3.96,
+        "ddg_act_rel": 0.47,
+        "ago_score": -1.29,
+        "ant_score": -2.36,
+        "rank_of_678": 536,
+        "percentile": 17.1,
+        "status": "MISS",
+        "ref": "Sanz et al., Chem Senses 2005"
+      },
+      {
+        "gene": "OR3A1",
+        "ligand": "Helional",
+        "expected": "Agonist",
+        "predicted_mode": "NEUTRAL",
+        "dg_act": -5.44,
+        "dg_inact": -5.4,
+        "ddg_act_rel": 0.3,
+        "ago_score": -0.28,
+        "ant_score": 0.21,
+        "rank_of_678": 405,
+        "percentile": 37.4,
+        "status": "MISS",
+        "ref": "Wetzel et al., J Neurosci 1999"
+      }
+    ]
+  },
+  "odt_threshold_correlation": {
+    "n_air_odt_matched": 140,
+    "n_formulair_with_odt": 16,
+    "direct_zero_param_correlations": {
+      "1_single_best_OR_dG_min_raw": {
+        "n": 140,
+        "pearson_r": -0.2409,
+        "spearman_rho": -0.2253,
+        "p_val": 0.00414
+      },
+      "2_top5_ORs_mean_dG": {
+        "n": 140,
+        "pearson_r": -0.2513,
+        "spearman_rho": -0.2301,
+        "p_val": 0.00275
+      },
+      "3_all_activated_ORs_Boltz_raw": {
+        "n": 140,
+        "pearson_r": -0.2107,
+        "spearman_rho": -0.1995,
+        "p_val": 0.0125
+      },
+      "4_all_activated_ORs_Boltz_phys": {
+        "n": 140,
+        "pearson_r": -0.0005,
+        "spearman_rho": 0.0061,
+        "p_val": 0.996
+      },
+      "5_Campaign90_Boltz_plus_QM_rot": {
+        "n": 140,
+        "pearson_r": -0.0367,
+        "spearman_rho": -0.0485,
+        "p_val": 0.667
+      },
+      "6_ZERO_PARAM_dG_Boltz_plus_HenrysLaw_Kaw": {
+        "n": 136,
+        "pearson_r": -0.1392,
+        "spearman_rho": -0.1625,
+        "p_val": 0.106
+      },
+      "7_ZERO_PARAM_within_class_dG_Boltz_phys": {
+        "n": 140,
+        "pearson_r": 0.2507,
+        "spearman_rho": 0.34,
+        "p_val": 0.00281
+      }
+    },
+    "cv_5fold_multireceptor_c90": {
+      "n": 140,
+      "pearson_r": 0.6559,
+      "spearman_rho": 0.6409,
+      "r2": 0.4291,
+      "mae_log10_ngL": 1.106,
+      "rmse_log10_ngL": 1.373
+    },
+    "cv_5fold_with_exp_henrys_law": {
+      "n": 136,
+      "pearson_r": 0.6497,
+      "spearman_rho": 0.6317,
+      "r2": 0.4189,
+      "mae_log10": 1.106
+    },
+    "water_and_pec50_correlations": {
+      "dg_boltz_phys_vs_Water_ODT": {
+        "n": 311,
+        "pearson_r": 0.0641,
+        "spearman_rho": 0.0692,
+        "p_val": 0.26
+      },
+      "dg_boltz_within_class_vs_Water_ODT": {
+        "n": 311,
+        "pearson_r": 0.3672,
+        "spearman_rho": 0.3659,
+        "p_val": 2.31e-11
+      },
+      "dg_min_raw_vs_Water_ODT": {
+        "n": 311,
+        "pearson_r": 0.1024,
+        "spearman_rho": 0.1274,
+        "p_val": 0.0713
+      },
+      "cv_5fold_multireceptor_Water_ODT": {
+        "n": 311,
+        "n_formulair": 64,
+        "pearson_r": 0.6083,
+        "spearman_rho": 0.616,
+        "r2": 0.3682,
+        "mae_log10_molL": 1.016
+      },
+      "dg_boltz_phys_vs_pEC50": {
+        "n": 260,
+        "pearson_r": 0.1187,
+        "spearman_rho": 0.162,
+        "p_val": 0.056
+      }
+    },
+    "per_group_correlations": [
+      {
+        "chemical_group": "10 Sulfur/Thiols",
+        "n": 28,
+        "r_boltz_kcal_direct": 0.195,
+        "rho_boltz_kcal_direct": 0.249,
+        "r_cv_multireceptor": 0.609,
+        "mae_log10": 0.87,
+        "median_exp_odt_ngL": 0.7204
+      },
+      {
+        "chemical_group": "09 Floral/Ionone/Rose",
+        "n": 13,
+        "r_boltz_kcal_direct": 0.375,
+        "rho_boltz_kcal_direct": 0.239,
+        "r_cv_multireceptor": 0.322,
+        "mae_log10": 1.24,
+        "median_exp_odt_ngL": 6153.1854
+      },
+      {
+        "chemical_group": "16 Blockers/Nitr./Halo",
+        "n": 11,
+        "r_boltz_kcal_direct": 0.443,
+        "rho_boltz_kcal_direct": 0.418,
+        "r_cv_multireceptor": 0.291,
+        "mae_log10": 0.72,
+        "median_exp_odt_ngL": 1948.9469
+      },
+      {
+        "chemical_group": "12 Lactones/Esters",
+        "n": 19,
+        "r_boltz_kcal_direct": 0.219,
+        "rho_boltz_kcal_direct": 0.339,
+        "r_cv_multireceptor": 0.28,
+        "mae_log10": 1.5,
+        "median_exp_odt_ngL": 29.2415
+      },
+      {
+        "chemical_group": "14 Green/Ketones/Alc.",
+        "n": 26,
+        "r_boltz_kcal_direct": 0.242,
+        "rho_boltz_kcal_direct": 0.354,
+        "r_cv_multireceptor": 0.034,
+        "mae_log10": 1.24,
+        "median_exp_odt_ngL": 359.0459
+      },
+      {
+        "chemical_group": "01 Carboxylic Acids",
+        "n": 10,
+        "r_boltz_kcal_direct": 0.161,
+        "rho_boltz_kcal_direct": 0.079,
+        "r_cv_multireceptor": -0.27,
+        "mae_log10": 0.67,
+        "median_exp_odt_ngL": 7.0909
+      },
+      {
+        "chemical_group": "15 Animalic/Ster./Amine",
+        "n": 13,
+        "r_boltz_kcal_direct": 0.307,
+        "rho_boltz_kcal_direct": 0.445,
+        "r_cv_multireceptor": -0.541,
+        "mae_log10": 1.56,
+        "median_exp_odt_ngL": 4.4875
+      },
+      {
+        "chemical_group": "13 Mint/Herbal/Camph.",
+        "n": 5,
+        "r_boltz_kcal_direct": 0.564,
+        "rho_boltz_kcal_direct": 0.359,
+        "r_cv_multireceptor": -0.563,
+        "mae_log10": 0.59,
+        "median_exp_odt_ngL": 139.8299
+      },
+      {
+        "chemical_group": "02 Aliph. Aldehydes",
+        "n": 9,
+        "r_boltz_kcal_direct": 0.303,
+        "rho_boltz_kcal_direct": 0.317,
+        "r_cv_multireceptor": -0.589,
+        "mae_log10": 0.66,
+        "median_exp_odt_ngL": 2.5568
+      }
+    ],
+    "top_outliers": [
+      {
+        "name": "2,3-Pentanedione",
+        "chemical_group": "14 Green/Ketones/Alc.",
+        "Air_ODT_log10_ng_per_L": -1.09,
+        "pred_log10_odt_cv": 2.52,
+        "residual_log10": 3.6,
+        "dg_boltz_phys": -6.05
+      },
+      {
+        "name": "Geosmin",
+        "chemical_group": "11 Pyrazines/Earthy",
+        "Air_ODT_log10_ng_per_L": -1.31,
+        "pred_log10_odt_cv": 2.24,
+        "residual_log10": 3.55,
+        "dg_boltz_phys": -8.8
+      },
+      {
+        "name": "Skatole (3-Methylindole)",
+        "chemical_group": "15 Animalic/Ster./Amine",
+        "Air_ODT_log10_ng_per_L": -1.52,
+        "pred_log10_odt_cv": 2.0,
+        "residual_log10": 3.53,
+        "dg_boltz_phys": -8.79
+      },
+      {
+        "name": "Butanedione",
+        "chemical_group": "14 Green/Ketones/Alc.",
+        "Air_ODT_log10_ng_per_L": -0.75,
+        "pred_log10_odt_cv": 2.72,
+        "residual_log10": 3.48,
+        "dg_boltz_phys": -5.45
+      },
+      {
+        "name": "Trimethylamine",
+        "chemical_group": "15 Animalic/Ster./Amine",
+        "Air_ODT_log10_ng_per_L": -0.58,
+        "pred_log10_odt_cv": 2.57,
+        "residual_log10": 3.15,
+        "dg_boltz_phys": -3.61
+      },
+      {
+        "name": "Benzyl mercaptan",
+        "chemical_group": "10 Sulfur/Thiols",
+        "Air_ODT_log10_ng_per_L": 1.71,
+        "pred_log10_odt_cv": -0.99,
+        "residual_log10": -2.71,
+        "dg_boltz_phys": -9.07
+      },
+      {
+        "name": "1,4-Diethylbenzene",
+        "chemical_group": "09 Floral/Ionone/Rose",
+        "Air_ODT_log10_ng_per_L": 0.33,
+        "pred_log10_odt_cv": 2.97,
+        "residual_log10": 2.64,
+        "dg_boltz_phys": -9.07
+      },
+      {
+        "name": "Ethyl isovalerate",
+        "chemical_group": "12 Lactones/Esters",
+        "Air_ODT_log10_ng_per_L": -1.16,
+        "pred_log10_odt_cv": 1.42,
+        "residual_log10": 2.58,
+        "dg_boltz_phys": -6.42
+      },
+      {
+        "name": "Calone 1951",
+        "chemical_group": "04 Marine/Calone",
+        "Air_ODT_log10_ng_per_L": -1.51,
+        "pred_log10_odt_cv": 1.06,
+        "residual_log10": 2.57,
+        "dg_boltz_phys": -8.83
+      },
+      {
+        "name": "Ethyl Acetate",
+        "chemical_group": "12 Lactones/Esters",
+        "Air_ODT_log10_ng_per_L": 3.98,
+        "pred_log10_odt_cv": 1.51,
+        "residual_log10": -2.47,
+        "dg_boltz_phys": -5.21
+      },
+      {
+        "name": "Ethyl isobutyrate",
+        "chemical_group": "12 Lactones/Esters",
+        "Air_ODT_log10_ng_per_L": -0.91,
+        "pred_log10_odt_cv": 1.54,
+        "residual_log10": 2.44,
+        "dg_boltz_phys": -6.06
+      },
+      {
+        "name": "Sec-Butylamine",
+        "chemical_group": "15 Animalic/Ster./Amine",
+        "Air_ODT_log10_ng_per_L": 2.71,
+        "pred_log10_odt_cv": 0.31,
+        "residual_log10": -2.4,
+        "dg_boltz_phys": -6.41
+      },
+      {
+        "name": "Isopropanol",
+        "chemical_group": "14 Green/Ketones/Alc.",
+        "Air_ODT_log10_ng_per_L": 4.79,
+        "pred_log10_odt_cv": 2.47,
+        "residual_log10": -2.32,
+        "dg_boltz_phys": -4.48
+      },
+      {
+        "name": "3-Octanone",
+        "chemical_group": "14 Green/Ketones/Alc.",
+        "Air_ODT_log10_ng_per_L": 4.5,
+        "pred_log10_odt_cv": 2.21,
+        "residual_log10": -2.29,
+        "dg_boltz_phys": -6.81
+      },
+      {
+        "name": "Butylamine",
+        "chemical_group": "15 Animalic/Ster./Amine",
+        "Air_ODT_log10_ng_per_L": 2.54,
+        "pred_log10_odt_cv": 0.35,
+        "residual_log10": -2.19,
+        "dg_boltz_phys": -6.35
+      }
+    ]
+  },
+  "mayhew_odorless_excluded_mean_ddg_shift": 0.664
+}

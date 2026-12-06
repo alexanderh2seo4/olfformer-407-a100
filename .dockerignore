@@ -1,0 +1,9 @@
+.git
+.github
+outputs
+cache
+__pycache__
+*.pyc
+*.pyo
+.DS_Store
+scripts/build_data_bundle.py

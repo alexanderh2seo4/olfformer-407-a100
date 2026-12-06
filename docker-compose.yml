@@ -1,0 +1,22 @@
+services:
+  olfformer-a100:
+    build: .
+    image: ghcr.io/alexanderh2seo4/olfformer-407-a100:latest
+    container_name: olfformer-407-a100
+    shm_size: "16gb"
+    environment:
+      - OLF_DATA_DIR=/workspace/data_bundle
+      - OLF_OUT_DIR=/workspace/outputs
+      - OLF_CACHE_DIR=/workspace/cache
+      - HF_HOME=/workspace/cache/hf
+    volumes:
+      - ./outputs:/workspace/outputs
+      - ./cache:/workspace/cache
+    command: ["--mode", "a100_60h", "--hours", "60"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
